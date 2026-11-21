@@ -73,6 +73,14 @@
       };
     };
 
+    storm = {
+      url = "git+https://codeberg.org/Mordrag/storm";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
     systems.url = "github:nix-systems/default";
     templates.url = "github:MordragT/nix-templates";
 
@@ -111,7 +119,7 @@
         # extraPackages = [ ];                   # default, optional
         # pinentryPackage = null;                # default, optional
         nodes = {
-          inherit (inputs.self.nixosConfigurations) tom-desktop;
+          inherit (inputs.self.nixosConfigurations) tom-desktop tom-server;
         };
         identity = "~/.config/age/keys.txt";
       };

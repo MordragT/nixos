@@ -8,6 +8,7 @@ let
   cfg = config.mordrag.programs.mangohud;
 
   mangohud_config = pkgs.writeText "MangoHud.conf" ''
+    no_display
     arch
     cpu_mhz
     cpu_temp

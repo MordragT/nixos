@@ -22,12 +22,10 @@ in
       extraPackages = with pkgs; [
         alejandra # nix formater
         beamPackages.expert
-        antigravity-acp
         copilot-language-server
         harper # grammar checker
         kotlin-language-server
-        nil # nix language server
-        nixd # TODO needed because of https://github.com/zed-industries/zed/issues/23368
+        nixd
         nixfmt
         prettier
         inputs.fenix.packages.${system}.rust-analyzer
@@ -177,21 +175,21 @@ in
           };
         };
         agent_servers = {
-          antigravity = {
-            type = "registry";
+          codex = {
+            type = "custom";
+            command = lib.getExe pkgs.codex-acp;
           };
 
           command_code = {
-            command = "${pkgs.command-code}/bin/cmd";
+            type = "custom";
+            command = lib.getExe pkgs.command-code;
             args = [ "acp" ];
           };
 
           github_copilot = {
-            type = "registry";
-          };
-
-          mistral_vibe = {
-            type = "registry";
+            type = "custom";
+            command = lib.getExe pkgs.github-copilot-cli;
+            args = [ "--acp" ];
           };
         };
         buffer_font_family = "Geist Mono";
@@ -259,8 +257,8 @@ in
           };
           Nix = {
             language_servers = [
-              "!nixd"
-              "nil"
+              "nixd"
+              # "nil"
             ];
             formatter.external = {
               command = "nixfmt";

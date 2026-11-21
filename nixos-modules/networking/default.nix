@@ -82,7 +82,11 @@ in
     };
 
     systemd = {
-      services.NetworkManager-wait-online.enable = false;
+      # Just wait for any interface to come up
+      services.NetworkManager-wait-online.serviceConfig.ExecStart = [
+        ""
+        "${pkgs.networkmanager}/bin/nm-online -q"
+      ];
 
       network = {
         enable = true;

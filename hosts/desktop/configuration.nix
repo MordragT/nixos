@@ -55,7 +55,6 @@
           # vectorcraft
           # cadcraft
 
-          antigravity-cli
           audacity
           # broken beekeeper-studio # sql client
           blender # 3d modeling
@@ -72,7 +71,6 @@
           inkscape # vector graphics editor
           krita # digital painting
           material-maker # procedural texture generator
-          # mistral-vibe
           neural-pixel # sd.cpp image generation
           onlyoffice-desktopeditors # office suite
           ookla-speedtest
