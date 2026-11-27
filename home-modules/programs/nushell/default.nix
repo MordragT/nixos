@@ -27,6 +27,12 @@ in
         enable = true;
         nix-direnv.enable = true;
       };
+
+      pay-respects = {
+        enable = true;
+        enableNushellIntegration = true;
+      };
+
       nushell = {
         enable = true;
         package = pkgs.nushell;

@@ -2,10 +2,10 @@
   {
     "slug": "addon-1password-x-password-manager",
     "name": "1Password: Password Manager",
-    "version": "8.12.32.33",
+    "version": "8.12.44.33",
     "addonId": "{d634138d-c276-4fc8-924b-40a0ea21d284}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4951729/1password_x_password_manager-8.12.32.33.xpi",
-    "sha256": "sha256:b952fb617027f78b5649ffdd88f58bc07da92d21dc73cc6bb6e28879e5e2e30b",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5203941/1password_x_password_manager-8.12.44.33.xpi",
+    "sha256": "sha256:dd896610a3e6776582b76f180ea0d3180b03413a244314f9d3c6b08ec6c59819",
     "homepage": "https://1password.com",
     "description": "The best way to experience 1Password in your browser. Easily sign in to sites, generate passwords, and store secure information, including logins, credit cards, notes, and more.",
     "license": "all-rights-reserved"
@@ -13,10 +13,10 @@
   {
     "slug": "addon-7tv-extension",
     "name": "7TV",
-    "version": "3.1.25",
+    "version": "3.1.27",
     "addonId": "moz-addon-prod@7tv.app",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4928566/7tv_extension-3.1.25.xpi",
-    "sha256": "sha256:80ae79b86a8c9447e0ecee40424d03b4673fabfe02073e23c05d2ea4158f2af8",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5177242/7tv_extension-3.1.27.xpi",
+    "sha256": "sha256:3af8deccc3b5b0224e3e2b9c73cfabeb372f448622d786364b96693fe3aa2253",
     "homepage": "https://7tv.app",
     "description": "Improve your viewing experience on Twitch and Kick with new features, emotes, vanity and performance.",
     "license": "Apache-2.0"
@@ -46,13 +46,13 @@
   {
     "slug": "bitwarden-password-manager",
     "name": "Bitwarden Password Manager",
-    "version": "2026.9.0",
+    "version": "2026.10.2",
     "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5037282/bitwarden_password_manager-2026.9.0.xpi",
-    "sha256": "sha256:324a2d97e365092fe9db0f0069e4c748c935858523868361a3277c1bbf339a17",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5198653/bitwarden_password_manager-2026.10.2.xpi",
+    "sha256": "sha256:abf9d7273dd55ac0583ecc6997f7f7ae3d29de11e2ad0a4838b80e2b941daa73",
     "homepage": "https://bitwarden.com",
     "description": "At home, at work, or on the go, Bitwarden easily secures all your passwords, passkeys, and sensitive information.",
-    "license": "GPL-3.0-only"
+    "license": null
   },
   {
     "slug": "brave-search",
@@ -68,10 +68,10 @@
   {
     "slug": "csgofloat",
     "name": "CSFloat Market Checker",
-    "version": "5.17.0",
+    "version": "5.19.1",
     "addonId": "{194d0dc6-7ada-41c6-88b8-95d7636fe43c}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4957680/csgofloat-5.17.0.xpi",
-    "sha256": "sha256:70c540b8b1df125596ef615fe37028542de4d92b3816ad81eb6ad5ce3d11798d",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5145136/csgofloat-5.19.1.xpi",
+    "sha256": "sha256:f86ee3ab061a8d5834ad7a0de6eee31a83c60eb9692a54e9297bf19d5eed1c61",
     "homepage": "https://csgofloat.com",
     "description": "Shows the float value, paint seed, and screenshots of Counter-Strike (CS:GO &amp; CS2) items on the Steam Market or Inventories",
     "license": "MIT"
@@ -79,10 +79,10 @@
   {
     "slug": "ghostery",
     "name": "Ghostery – Privacy Ad Blocker",
-    "version": "10.6.3",
+    "version": "10.6.12",
     "addonId": "firefox@ghostery.com",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5039698/ghostery-10.6.3.xpi",
-    "sha256": "sha256:1cfda7b0b3ac835ce7c7eb3ccbf54801e4727035da5b0edd237dc15aed64dede",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5234326/ghostery-10.6.12.xpi",
+    "sha256": "sha256:21f353c7edac68dfb1841918af161d0513a7c227c8213b79d06397147f43be64",
     "homepage": "http://www.ghostery.com/",
     "description": "The best privacy tool and ad blocker extension for Firefox. Stop trackers, speed up websites and block ads everywhere including YouTube and Facebook.",
     "license": "GPL-3.0-only"
@@ -134,10 +134,10 @@
   {
     "slug": "skinport-plus",
     "name": "Skinport Plus",
-    "version": "26.6.19.1501",
+    "version": "26.10.28",
     "addonId": "{46da1da2-d8cd-42b2-b6d6-dfc312231d15}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4858946/skinport_plus-26.6.19.1501.xpi",
-    "sha256": "sha256:a30b4d7764e5c50ed77e68fe669e76cbe6529feaa239a3b747a9de339c8de787",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5179582/skinport_plus-26.10.28.xpi",
+    "sha256": "sha256:4e1d87b2684f6eedae94acffe0393e4539ff97aedac99634d6db720a395fd8d8",
     "homepage": "https://addons.mozilla.org/en-US/firefox/addon/skinport-plus/",
     "description": "Enhance your trading experience on Skinport and Steam with Skinport Plus.",
     "license": "all-rights-reserved"
@@ -156,10 +156,10 @@
   {
     "slug": "ublock-origin",
     "name": "uBlock Origin",
-    "version": "1.75.0",
+    "version": "1.76.0",
     "addonId": "uBlock0@raymondhill.net",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5034826/ublock_origin-1.75.0.xpi",
-    "sha256": "sha256:5b74415860456370644bd80f16125e865b0e6c356bb5dfcfb84069967eaa5287",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5225273/ublock_origin-1.76.0.xpi",
+    "sha256": "sha256:6f20ff6749193599548770539103069c20948dfcd3e61c3089a67da7bfc3be39",
     "homepage": "https://github.com/gorhill/uBlock#ublock-origin",
     "description": "Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.",
     "license": "GPL-3.0-only"
