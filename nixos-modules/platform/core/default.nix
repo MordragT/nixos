@@ -48,6 +48,7 @@ in
         pciutils
         psmisc
         powerstat
+        smartmontools # smartctl disk health
         tealdeer # tldr
         tokei # count lines of code
         trash-cli # put files in trash

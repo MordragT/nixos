@@ -29,7 +29,7 @@
       enable = true;
       primary = {
         name = "lan";
-        mac = "30:9c:23:8a:54:c6";
+        mac = "b4:2e:99:ef:63:97";
       };
       secondary = {
         name = "wlan";

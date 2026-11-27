@@ -39,13 +39,13 @@ in
 
       packages = lib.mergeAttrsList [
         (by-name finalPkgs pkgs)
-        (overrides finalPkgs pkgs)
       ];
 
       legacyPackages = lib.mergeAttrsList [
         (by-attr finalPkgs pkgs)
         (by-lang finalPkgs pkgs)
         (by-scope finalPkgs pkgs)
+        (overrides finalPkgs pkgs)
       ];
     in
     {

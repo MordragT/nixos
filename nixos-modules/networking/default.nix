@@ -75,7 +75,7 @@ in
 
       nat = {
         enable = true;
-        enableIPv6 = true;
+        # enableIPv6 = true;
         externalInterface = cfg.primary.name;
         internalInterfaces = [ "bridge" ];
       };
@@ -112,12 +112,12 @@ in
           Name = "bridge";
         };
 
-        networks.brdige = {
+        networks.bridge = {
           matchConfig.Name = "bridge";
           networkConfig = {
             DHCPServer = true;
-            IPv6SendRA = true;
-            IPv6AcceptRA = false;
+            # IPv6SendRA = true;
+            # IPv6AcceptRA = false;
           };
           addresses = [
             {

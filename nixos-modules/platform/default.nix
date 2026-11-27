@@ -12,6 +12,7 @@ in
     ./fonts
     ./nix
     ./pipewire
+    ./update
     ./virtualisation
   ];
 
@@ -78,6 +79,7 @@ in
         fonts.enable = true;
         nix.enable = true;
         pipewire.enable = true;
+        update.enable = true;
         virtualisation.enable = true;
       };
 

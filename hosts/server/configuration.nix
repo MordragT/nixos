@@ -8,16 +8,8 @@
   vaultix = {
     settings.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDHTi7nTItLiF50lo6f//XFB6c1BsuUngRHVC1pMRIFl root@tom-server";
     secrets = {
-      sgdb-api-key = {
-        file = ./secrets/sgdb-api-key.age;
-        owner = config.mordrag.users.main.name;
-        group = "users";
-      };
-      steam-user-id = {
-        file = ./secrets/steam-user-id.age;
-        owner = config.mordrag.users.main.name;
-        group = "users";
-      };
+      sgdb-api-key.file = ./secrets/sgdb-api-key.age;
+      steam-user-id.file = ./secrets/steam-user-id.age;
     };
   };
 
@@ -205,59 +197,110 @@
           }
         ];
 
-        apps = [
-          {
-            title = "Azahar";
-            shortcut.exe = lib.getExe pkgs.azahar;
-          }
-          {
-            title = "melonDS";
-            shortcut.exe = lib.getExe pkgs.melonds;
-          }
-          {
-            title = "mGBA";
-            shortcut.exe = lib.getExe pkgs.mgba;
-          }
-          {
-            title = "Dolphin";
-            shortcut.exe = lib.getExe pkgs.dolphin-emu;
-          }
-          {
-            title = "Cemu";
-            shortcut = {
-              exe = "/usr/bin/env";
-              launch_options = [
-                "SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD=0"
-                "SDL_GAMECONTROLLER_IGNORE_DEVICES="
-                (lib.getExe pkgs.cemu)
-              ];
-            };
-          }
-          {
-            title = "RPCS3";
-            shortcut.exe = lib.getExe pkgs.rpcs3;
-          }
-          {
-            title = "Foundation";
-            shortcut.exe = "/run/media/media/Games/Windows/Foundation/Game/foundation.exe";
-          }
-          {
-            title = "Grand Theft Auto: San Andreas";
-            shortcut.exe = "/run/media/media/Games/Windows/GTA San Andreas/Game/gta_sa.exe";
-          }
-          {
-            title = "Grand Theft Auto: Vice City";
-            shortcut.exe = "/run/media/media/Games/Windows/GTA Vice City/Game/gta-vc.exe";
-          }
-          {
-            title = "Need for Speed Underground";
-            shortcut.exe = "/run/media/media/Games/Windows/Need for Speed Underground/Game/Speed1.3.1.exe";
-          }
-        ];
+        apps =
+          let
+            legendaryWrapper = pkgs.writeScriptBin "legendary-wrapper" ''
+              #!${pkgs.python3}/bin/python3
+              import json
+              import os
+              import subprocess
+              import sys
+
+              app_id = sys.argv[1]
+              steam_command = sys.argv[2:]
+
+              if not steam_command:
+                  sys.exit("Missing Steam command")
+
+              result = subprocess.run(
+                  [
+                      "${pkgs.legendary-gl}/bin/legendary",
+                      "launch", app_id,
+                      "--json",
+                      "--no-wine",
+                      "--skip-version-check",
+                  ],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+
+              launch = json.loads(result.stdout)
+
+              args = (
+                  launch["game_parameters"]
+                  + launch["user_parameters"]
+                  + launch["egl_parameters"]
+              )
+
+              env = os.environ.copy()
+              env.update({
+                  k: v
+                  for k, v in launch["environment"].items()
+                  if k not in {
+                      "WINEPREFIX",
+                      "STEAM_COMPAT_DATA_PATH",
+                      "STEAM_COMPAT_CLIENT_INSTALL_PATH",
+                  }
+              })
+
+              os.chdir(launch["working_directory"])
+
+              os.execvpe(
+                  steam_command[0],
+                  steam_command + args,
+                  env,
+              )
+            '';
+          in
+          [
+            {
+              title = "Jellyfin Desktop";
+              shortcut.exe = lib.getExe pkgs.jellyfin-mpv-shim;
+            }
+            {
+              title = "Foundation";
+              shortcut.exe = "/run/media/media/Games/Windows/Foundation/Game/foundation.exe";
+            }
+            {
+              title = "Grand Theft Auto: San Andreas";
+              shortcut = {
+                exe = "/run/media/media/Games/Windows/GTA San Andreas/Game/gta_sa.exe";
+                launch_options = [
+                  "WINEDLLOVERRIDES=vorbisFile=n,b"
+                  "%command%"
+                ];
+              };
+            }
+            {
+              title = "Grand Theft Auto: Vice City";
+              shortcut.exe = "/run/media/media/Games/Windows/GTA Vice City/Game/gta-vc.exe";
+            }
+            {
+              title = "Hogwarts Legacy";
+              shortcut = {
+                exe = "/run/media/media/Games/Epic Games/HogwartsLegacy/HogwartsLegacy.exe";
+                launch_options = [
+                  "${legendaryWrapper}/bin/legendary-wrapper"
+                  "fa4240e57a3c46b39f169041b7811293" # Hogwarts Legacy
+                  "%command%"
+                ];
+              };
+            }
+            {
+              title = "Need for Speed Underground";
+              shortcut.exe = "/run/media/media/Games/Windows/Need for Speed Underground/Game/Speed1.3.1.exe";
+            }
+          ];
       };
     };
     state = {
       enable = true;
+      directories = [
+        config.mordrag.services.storm.stateDir
+        config.services.jellyfin.dataDir
+        config.services.jellyfin.cacheDir
+      ];
     };
     users = {
       enable = true;
@@ -270,11 +313,26 @@
   };
 
   programs.chromium.enable = true;
+  services.jellyfin = {
+    enable = true;
+    # default port is 8096
+    openFirewall = true;
+  };
 
   environment.systemPackages = with pkgs; [
     loupe
     showtime
     papers
+    gogdl # gog downloader cli
+    legendary-gl # epic games store cli
+    protontricks
+
+    # Emulators
+    azahar
+    melonds
+    mgba
+    dolphin-emu
+    rpcs3
     cemu
     cdecrypt # decrypt wii u nus content
     sdl-jstest # controller test for sdl

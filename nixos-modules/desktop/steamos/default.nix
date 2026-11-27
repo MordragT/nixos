@@ -320,7 +320,7 @@ in
       '';
 
       # used by gamescope although logind maybe also works
-      seatd.enable = true;
+      # seatd.enable = true;
 
       greetd = {
         enable = true;

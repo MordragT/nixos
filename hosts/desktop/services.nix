@@ -3,10 +3,13 @@
   ...
 }:
 {
-  vaultix.secrets.cloudflare = {
-    file = ./secrets/cloudflare.age;
-    owner = config.users.users.caddy.name;
-    group = config.users.groups.caddy.name;
+  vaultix.secrets = {
+    cloudflare = {
+      file = ./secrets/cloudflare.age;
+      owner = config.users.users.caddy.name;
+      group = config.users.groups.caddy.name;
+    };
+    cachix.file = ./secrets/cachix.age;
   };
 
   mordrag = {
@@ -45,6 +48,12 @@
       enable = true; # trayscale gui ?
       extraSetFlags = [ "--operator=tom" ];
       permitCertUid = config.services.caddy.user;
+    };
+    cachix-watch-store = {
+      enable = true;
+      cacheName = "mordrag";
+      cachixTokenFile = config.vaultix.secrets.cachix.path;
+      jobs = 2;
     };
     xserver.wacom.enable = true;
   };
