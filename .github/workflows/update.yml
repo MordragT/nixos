@@ -16,10 +16,12 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      UPDATE_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ env.UPDATE_BRANCH }}
 
       - uses: cachix/install-nix-action@v31
 
@@ -49,4 +51,4 @@ jobs:
           git commit -m "chore: update flake inputs"
           git push
 
-          gh workflow run ci.yml --ref main
+          gh workflow run ci.yml --ref "$UPDATE_BRANCH"
