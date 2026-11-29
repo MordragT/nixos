@@ -13,6 +13,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [
+      ".config/Code"
+    ];
+
     programs.vscode = {
       enable = true;
       package = pkgs.vscodium;

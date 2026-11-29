@@ -53,7 +53,7 @@ in
 
   config = lib.mkIf cfg.enable {
     mordrag = {
-      state.directories = [ "/etc/NetworkManager/system-connections" ];
+      state.keep = [ "/etc/NetworkManager/system-connections" ];
       users.main.extraGroups = [ "networkmanager" ];
     };
 

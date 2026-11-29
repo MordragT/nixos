@@ -19,6 +19,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [
+      ".steam"
+      ".local/share/Steam"
+    ];
+
     hardware.steam-hardware.enable = true;
 
     programs = {

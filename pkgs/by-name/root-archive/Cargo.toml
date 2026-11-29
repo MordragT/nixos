@@ -1,0 +1,11 @@
+[package]
+name = "root-archive"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+libc = "0.2.190"
+
+[profile.release]
+opt-level = "s"

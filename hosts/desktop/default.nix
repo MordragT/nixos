@@ -7,7 +7,6 @@
       inputs.qpad.nixosModules.default
       inputs.vaultix.nixosModules.default
       ./configuration.nix
-      ./file-systems.nix
       ./programs.nix
       ./services.nix
     ];

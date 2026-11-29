@@ -39,6 +39,8 @@ in
     # Boot Loader
     environment.systemPackages = lib.optionals cfg.secureBoot [ pkgs.sbctl ];
 
+    mordrag.state.keep = lib.optionals cfg.secureBoot [ "/var/lib/sbctl" ];
+
     boot = {
       loader = {
         systemd-boot = {

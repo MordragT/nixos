@@ -19,7 +19,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    mordrag.state.directories = [ config.services.forgejo.stateDir ];
+    mordrag.state.keep = [ config.services.forgejo.stateDir ];
 
     services = {
       forgejo = {

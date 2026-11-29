@@ -21,7 +21,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    mordrag.state.directories = [ config.services.caddy.dataDir ];
+    mordrag.state.keep = [ config.services.caddy.dataDir ];
 
     services.caddy = {
       enable = true;

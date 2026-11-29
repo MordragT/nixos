@@ -19,6 +19,6 @@ in
       ];
     };
 
-    mordrag.state.directories = [ "/var/lib/tailscale" ];
+    mordrag.state.keep = [ "/var/lib/tailscale" ];
   };
 }

@@ -296,7 +296,8 @@
     };
     state = {
       enable = true;
-      directories = [
+      keep = [
+        "/home"
         config.mordrag.services.storm.stateDir
         config.services.jellyfin.dataDir
         config.services.jellyfin.cacheDir
@@ -306,7 +307,6 @@
       enable = true;
       main = {
         name = "tom";
-        state.enable = true;
         xdg.enable = true;
       };
     };

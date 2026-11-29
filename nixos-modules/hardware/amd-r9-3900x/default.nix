@@ -4,9 +4,9 @@
   ...
 }:
 {
-  options.mordrag.hardware.amd-r5-2600 = lib.mkEnableOption "AMD R9 3900x";
+  options.mordrag.hardware.amd-r9-3900x = lib.mkEnableOption "AMD R9 3900x";
 
-  config = lib.mkIf config.mordrag.hardware.amd-r5-2600 {
+  config = lib.mkIf config.mordrag.hardware.amd-r9-3900x {
     # Required by amd-pstate-epp
     powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 
@@ -17,7 +17,6 @@
 
     boot.kernelModules = [
       "kvm-amd"
-      "amd-pstate"
     ];
   };
 }

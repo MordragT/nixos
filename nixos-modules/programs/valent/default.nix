@@ -13,6 +13,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [ ".config/valent" ];
+
     environment.systemPackages = with pkgs; [
       valent # kde connect implementation for gnome
     ];

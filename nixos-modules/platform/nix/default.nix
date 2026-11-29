@@ -13,6 +13,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [
+      ".local/share/direnv"
+      ".local/state/nix"
+    ];
+
     # when running out ouf inodes remove files under /nix/var/log/nix/drvs
     nix = {
       extraOptions = "experimental-features = nix-command flakes";

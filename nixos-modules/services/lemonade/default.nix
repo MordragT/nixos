@@ -138,13 +138,7 @@ in
       groups.lemonade = { };
     };
 
-    mordrag.state.directories = [
-      {
-        directory = cfg.stateDir;
-        user = "lemonade";
-        group = "lemonade";
-      }
-    ];
+    mordrag.state.keep = [ cfg.stateDir ];
 
     systemd.tmpfiles.rules = [
       "d ${cfg.stateDir} 0750 lemonade lemonade -"

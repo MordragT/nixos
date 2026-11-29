@@ -103,15 +103,9 @@ in
 
   config = lib.mkIf cfg.enable {
     # The service uses dynamic user, therefore `private`
-    mordrag.state.directories = [
-      {
-        directory = "/var/lib/private/llama-cpp";
-        mode = "0700";
-      }
-      {
-        directory = "/var/cache/private/llama-cpp";
-        mode = "0700";
-      }
+    mordrag.state.keep = [
+      "/var/lib/private/llama-cpp"
+      "/var/cache/private/llama-cpp"
     ];
 
     #     systemd.services.llama-cpp = {

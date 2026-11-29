@@ -26,6 +26,8 @@ in
       "user"
     ];
 
+    mordrag.state.keep = [ cfg.stateDir ];
+
     virtualisation.oci-containers.containers.comfyui = {
       image = "docker.io/reliqcontainers/comfyui:xpu-master";
       autoStart = true;

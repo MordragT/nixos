@@ -33,7 +33,7 @@ in
               description = ''
                 Options for the XDG Base Directory specification.
                 Unlike home-manager, the files are not cleaned up on deactivation,
-                therefore this assumes an impermanence setup.
+                therefore this assumes the home directory is rebuilt on boot.
               '';
               default = { };
               type =
@@ -240,107 +240,15 @@ in
               description = "Options for the state of the main user.";
               type = lib.types.submodule {
                 options = {
-                  enable = lib.mkEnableOption "User State";
-
-                  targets = lib.mkOption {
-                    description = "List of source state trees and destination trees for the main user.";
+                  keep = lib.mkOption {
+                    description = "Home-relative paths to keep across boots.";
                     type = lib.types.listOf (
-                      lib.types.submodule (
-                        {
-                          config,
-                          options,
-                          ...
-                        }:
-                        {
-                          options = {
-                            source = lib.mkOption {
-                              description = "Path to the source of the state tree";
-                              example = "/state/home/tom";
-                              type = lib.types.nonEmptyStr;
-                            };
-
-                            destination = lib.mkOption {
-                              description = "Path to the destination of the state tree";
-                              example = "/home/tom";
-                              type = lib.types.nonEmptyStr;
-                            };
-
-                            method = lib.mkOption {
-                              description = "Method on how to load the state tree leafs";
-                              example = "symlink";
-                              default = "mount";
-                              type = lib.types.enum [
-                                "symlink"
-                                "mount"
-                              ];
-                            };
-
-                            owner = lib.mkOption {
-                              description = "The default user used to create missing directories";
-                              example = "user";
-                              default = "root";
-                              type = lib.types.nonEmptyStr;
-                            };
-
-                            group = lib.mkOption {
-                              description = "The default group used to create missing directories";
-                              example = "users";
-                              default = "root";
-                              type = lib.types.nonEmptyStr;
-                            };
-
-                            mode = lib.mkOption {
-                              description = "The default permission mode used to create missing directories";
-                              example = "0700";
-                              default = "0755";
-                              type = lib.types.nonEmptyStr;
-                            };
-                          };
-                        }
-                      )
+                      lib.types.addCheck (lib.types.pathWith {
+                        absolute = false;
+                        inStore = false;
+                      }) (path: path != "")
                     );
-                    default = [
-                      {
-                        source = "/state/users/${config.name}/home";
-                        destination = "/home/${config.name}";
-                        method = "mount";
-                        owner = config.name;
-                        group = "users";
-                        mode = "0700";
-                      }
-                      {
-                        source = "/state/users/${config.name}/cache";
-                        destination = "/home/${config.name}/.cache";
-                        method = "mount";
-                        owner = config.name;
-                        group = "users";
-                        mode = "0700";
-                      }
-                      {
-                        source = "/state/users/${config.name}/config";
-                        destination = "/home/${config.name}/.config";
-                        method = "mount";
-                        owner = config.name;
-                        group = "users";
-                        mode = "0700";
-                      }
-                      {
-                        source = "/state/users/${config.name}/data";
-                        destination = "/home/${config.name}/.local/share";
-                        method = "mount";
-                        owner = config.name;
-                        group = "users";
-                        mode = "0700";
-                      }
-                      {
-                        source = "/state/users/${config.name}/state";
-                        destination = "/home/${config.name}/.local/state";
-                        method = "mount";
-                        owner = config.name;
-                        group = "users";
-                        mode = "0700";
-                      }
-                    ];
+                    default = [ ];
                   };
                 };
               };
@@ -352,39 +260,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    mordrag.state.directories = [ "/var/lib/userborn" ];
+    mordrag.users.main.state.keep = [
+      ".cache"
+      "Desktop"
+      "Documents"
+      "Downloads"
+      "Music"
+      "Pictures"
+      "Videos"
+    ];
+
+    mordrag.state.keep = [
+      "/var/lib/userborn"
+    ]
+    ++ map (path: "${config.users.users.${cfg.main.name}.home}/${path}") cfg.main.state.keep;
 
     services.userborn.enable = true;
 
-    # 1. get all dirs to link/mount
-    # 2. create script which will create parent directories if target dir does not exist
-    # 3. depending on method create activation scripts
     systemd = {
-      # TODO user service ?
-      services.user-state = lib.mkIf cfg.main.state.enable {
-        enable = true;
-        description = "User State Binding";
-
-        after = [ "systemd-logind.service" ];
-
-        path = [ pkgs.util-linux ];
-        script =
-          let
-            load-state =
-              target:
-              with target;
-              "${pkgs.nushell}/bin/nu ${./load-state.nu} ${method} ${source} ${destination} ${owner} ${group} ${mode}\n";
-          in
-          lib.concatMapStrings load-state cfg.main.state.targets;
-
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-        };
-
-        wantedBy = [ "multi-user.target" ];
-      };
-
       user.tmpfiles.users.${cfg.main.name}.rules =
         lib.optionals cfg.main.xdg.enable [
           "d ${cfg.main.xdg.configHome} 0700 ${cfg.main.name} users - -"

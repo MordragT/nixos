@@ -78,7 +78,7 @@ in
       };
     in
     lib.mkIf cfg.enable {
-      mordrag.state.directories = [ root ];
+      mordrag.state.keep = [ root ];
 
       environment.systemPackages = [
         app

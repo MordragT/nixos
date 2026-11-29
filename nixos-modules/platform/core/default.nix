@@ -14,6 +14,9 @@ in
 
   config = lib.mkIf cfg.enable {
     environment = {
+      sessionVariables = {
+        VKD3D_SHADER_CACHE_PATH = "$HOME/.cache/vkd3d";
+      };
       variables.EDITOR = "${pkgs.helix}/bin/hx";
       shells = [ pkgs.nushell ];
 
@@ -55,6 +58,7 @@ in
         usbutils
         vulkan-tools
         v4l-utils
+        xdg-ninja
       ];
     };
   };

@@ -4,6 +4,8 @@
     settings.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICS5VqBeNWhTolWxS01+dpg3zcw5OMRaSF5Ylwk1fn1v root@tom-desktop";
   };
 
+  boot.supportedFilesystems = [ "ntfs" ];
+
   mordrag = {
     boot = {
       enable = true;
@@ -11,6 +13,14 @@
       thp = true;
       v4l2loopback = true;
       tmpSize = "50%";
+    };
+    disks = {
+      enable = true;
+      zram = true;
+      bootSize = "1G";
+      swapSize = "32G";
+      swapWritebackSize = "16G";
+      mainPool.devices.main = "/dev/disk/by-id/nvme-eui.e8238fa6bf530001001b444a4986a99b";
     };
     desktop = {
       cosmic = {
@@ -21,7 +31,7 @@
       # niri.enable = true;
     };
     hardware = {
-      amd-r5-2600 = true;
+      amd-r9-3900x = true;
       intel-arc-a750 = true;
       nitrokey = true;
     };
@@ -37,11 +47,48 @@
       };
     };
     platform.enable = true;
+    state = {
+      enable = true;
+      keep = [ "/var/lib/flatpak" ];
+    };
     users = {
       enable = true;
       main = {
         name = "tom";
-        state.enable = true;
+        state.keep = [
+          ".agents"
+          ".cargo"
+          ".codex"
+          ".commandcode"
+          ".gemini"
+          ".minecraft"
+          ".paradoxlauncher"
+          ".thunderbird"
+          ".config/AusweisApp"
+          ".config/age"
+          ".config/blender"
+          ".config/chromium"
+          ".config/dconf"
+          ".config/discord"
+          ".config/easyeffects"
+          ".config/gh"
+          ".config/github-copilot"
+          ".config/gnome-boxes"
+          ".config/gnome-control-center"
+          ".config/goa-1.0"
+          ".config/gtk-3.0"
+          ".config/mozilla"
+          ".config/nushell"
+          ".config/rclone"
+          ".local/share/Paradox Interactive"
+          ".local/share/PrismLauncher"
+          ".local/share/Zomboid"
+          ".local/share/prefixes"
+          ".local/share/zed"
+          ".local/state/home-manager"
+          ".config/mimeapps.list"
+          ".config/monitors.xml"
+        ];
         xdg.enable = true;
         packages = with pkgs; [
           # Artcraft
@@ -91,13 +138,4 @@
   programs = {
     chromium.enable = true;
   };
-
-  # files not yet supported by mordrag.users.main.state
-  systemd.tmpfiles.rules = [
-    "d /home/tom/.config - tom users - -"
-    "L /home/tom/.config/monitors.xml - tom users - /state/users/tom/config/monitors.xml"
-    "L /home/tom/.config/mimeapps.list - tom users - /state/users/tom/config/mimeapps.list"
-    # bind mounting trash does not seem to work
-    # "L /home/tom/.local/share/Trash - - - - /nix/state/users/tom/trash"
-  ];
 }

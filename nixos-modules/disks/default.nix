@@ -7,6 +7,15 @@
 let
   cfg = config.mordrag.disks;
 
+  mkDiskLabels =
+    poolName: devices:
+    lib.map (deviceName: "/dev/disk/by-partlabel/disk-${poolName}-${deviceName}-data") (
+      lib.attrNames devices
+    );
+  mkLuksLabels =
+    poolName: devices:
+    lib.map (deviceName: "/dev/mapper/luks-${poolName}-${deviceName}") (lib.attrNames devices);
+
   luks = lib.mkEnableOption "Enable luks for the pool";
 
   raid = lib.mkOption {
@@ -38,13 +47,6 @@ in
   options.mordrag.disks = {
     enable = lib.mkEnableOption "Disks";
     zram = lib.mkEnableOption "Zram";
-
-    rootSize = lib.mkOption {
-      type = lib.types.str;
-      default = "10%";
-      description = "Size of the root tmpfs partition.";
-      example = "2G";
-    };
 
     bootSize = lib.mkOption {
       type = lib.types.str;
@@ -126,7 +128,7 @@ in
     zramSwap = {
       enable = cfg.zram;
       memoryPercent = cfg.zramSize;
-      writebackDevice = "/dev/disk/by-partlabel/disk-main-swap-writeback";
+      writebackDevice = config.disko.devices.disk.main.content.partitions.swapWriteback.device;
     };
 
     boot.kernel.sysctl = lib.mkIf cfg.zram {
@@ -140,15 +142,6 @@ in
 
     disko.devices =
       let
-        mkDiskLabels =
-          poolName: devices:
-          lib.map (deviceName: "/dev/disk/by-partlabel/disk-${poolName}-${deviceName}-data") (
-            lib.attrNames devices
-          );
-        mkLuksLabels =
-          poolName: devices:
-          lib.map (deviceName: "/dev/mapper/luks-${poolName}-${deviceName}") (lib.attrNames devices);
-
         mkDisk =
           luks: poolName: deviceName: device:
           let
@@ -233,18 +226,13 @@ in
             };
           };
 
+        mainPoolMembers = (if cfg.mainPool.luks then mkLuksLabels else mkDiskLabels) "main" (
+          removeAttrs cfg.mainPool.devices [ "main" ]
+        );
+
         mkPool = mkPartitionedPool { };
       in
       {
-        nodev."/" = {
-          fsType = "tmpfs";
-          mountOptions = [
-            "defaults"
-            "size=${cfg.rootSize}"
-            "mode=755"
-          ];
-        };
-
         disk =
           (mkPartitionedPool
             {
@@ -278,24 +266,18 @@ in
             (
               cfg.mainPool
               // {
-                subvolumes = {
-                  nix = {
-                    type = "filesystem";
-                    mountpoint = "/nix";
-                    mountOptions = [
-                      "noatime"
-                      "compress=zstd"
-                    ];
-                  };
-
-                  state = {
-                    type = "filesystem";
-                    mountpoint = "/state";
-                    mountOptions = [
-                      "noatime"
-                      "compress=zstd"
-                    ];
-                  };
+                subvolumes."@root" = {
+                  type = "filesystem";
+                  mountpoint = "/";
+                  mountOptions = [
+                    "noatime"
+                    "compress=zstd"
+                  ]
+                  # Wait for each additional member and let Btrfs register it during mount.
+                  ++ lib.concatMap (device: [
+                    "x-systemd.requires=${device}"
+                    "device=${device}"
+                  ]) mainPoolMembers;
                 };
               }
             )
@@ -303,9 +285,6 @@ in
           // lib.mergeAttrsList (lib.attrValues (lib.mapAttrs mkPool cfg.pools));
       };
 
-    fileSystems = {
-      "/nix".neededForBoot = true;
-      "/state".neededForBoot = true;
-    };
+    fileSystems."/".neededForBoot = true;
   };
 }

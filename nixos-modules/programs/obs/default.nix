@@ -13,6 +13,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [ ".config/obs-studio" ];
+
     programs.obs-studio = {
       enable = true;
       plugins = with pkgs.obs-studio-plugins; [

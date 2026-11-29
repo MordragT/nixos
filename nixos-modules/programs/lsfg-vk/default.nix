@@ -13,6 +13,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [
+      ".config/lsfg-vk"
+    ];
+
     environment.systemPackages = with pkgs; [
       lsfg-vk-ui
       lsfg-vk

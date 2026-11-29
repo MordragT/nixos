@@ -7,6 +7,7 @@
       lsfg-vk.enable = true;
       mangohud.enable = true;
       nautilus.enable = true;
+      obs.enable = true;
       steam = {
         enable = true;
         compatPackages = with pkgs; [

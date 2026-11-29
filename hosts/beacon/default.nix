@@ -37,12 +37,12 @@
           };
           state = {
             enable = true;
+            keep = [ "/home" ];
           };
           users = {
             enable = true;
             main = {
               name = "tom";
-              state.enable = true;
             };
           };
         };

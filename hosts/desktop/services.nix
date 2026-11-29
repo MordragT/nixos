@@ -13,6 +13,8 @@
   };
 
   mordrag = {
+    state.keep = [ "/var/lib/tailscale" ];
+
     containers = {
       # comfyui = {
       #   enable = true;
@@ -43,6 +45,13 @@
   };
 
   services = {
+    # There seems to be a wakup bug with the B550 mainboard,
+    # the following disables the GPP bridge to the NVMe drive to circumvent that
+    # https://wiki.archlinux.org/title/Power_management/Wakeup_triggers
+    udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.1", ATTR{power/wakeup}="disabled"
+    '';
+
     flatpak.enable = true;
     tailscale = {
       enable = true; # trayscale gui ?

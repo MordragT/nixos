@@ -14,6 +14,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [
+      ".config/cosmic"
+      ".local/share/keyrings"
+      ".local/state/cosmic"
+      ".local/state/cosmic-comp"
+      ".local/state/pop-launcher"
+    ];
+
     # mordrag.services.cosmic-bg-theme.enable = true;
 
     services = {

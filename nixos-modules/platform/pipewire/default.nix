@@ -12,6 +12,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [ ".local/state/wireplumber" ];
+
     services.pulseaudio.enable = false;
 
     services.pipewire = {

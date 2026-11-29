@@ -15,6 +15,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    mordrag.users.main.state.keep = [ ".config/comoji" ];
+
     programs = {
       ssh.extraConfig =
         let
