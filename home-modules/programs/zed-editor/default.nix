@@ -45,6 +45,7 @@ in
         "kdl"
         "kotlin"
         "leptos"
+        "mermaid" # diagramming
         "neocmake"
         "nix"
         "nu"
