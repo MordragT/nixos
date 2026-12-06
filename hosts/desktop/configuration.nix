@@ -103,7 +103,7 @@
           # cadcraft
 
           audacity
-          # broken beekeeper-studio # sql client
+          beekeeper-studio # sql client
           blender # 3d modeling
           blockbench # 3d modeling for games
           cemu # wii u emulator

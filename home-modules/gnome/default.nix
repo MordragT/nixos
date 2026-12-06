@@ -14,7 +14,7 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
-      # broken amberol # simple audio player
+      amberol # simple audio player
       # apostrophe # markdown editor
       # audio-sharing
       # authenticator # generate two-factor codes
@@ -50,7 +50,7 @@ in
       # endeavour # task manager
       # ensembles # live DAW
       # errands # task manager
-      # broken exhibit # 3D model viewer
+      # exhibit # 3D model viewer
       eyedropper # pick format colors
       # raider # file shredder
       resources # monitor hardware resources
@@ -123,7 +123,7 @@ in
       # textpieces
       turtle # gui for version control in nautilus
       typesetter # create typst docs
-      # broken upscaler # frontend for upscayl-ncnn
+      # upscaler # frontend for upscayl-ncnn
       # video-trimmer
       warp # send and recieve files
       # webfontkitgenerator

@@ -52,7 +52,7 @@
         name = "tom";
         packages = with pkgs; [
           _1password-gui
-          # broken beekeeper-studio
+          beekeeper-studio
           bruno
           drawio
           gather

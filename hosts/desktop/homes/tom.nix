@@ -3,7 +3,7 @@
     core.enable = true;
 
     programs = {
-      # broken bottles.enable = true;
+      bottles.enable = true;
       firefox.enable = true;
       nushell.enable = true;
       zed-editor.enable = true;
