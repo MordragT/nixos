@@ -2,10 +2,10 @@
   {
     "slug": "addon-1password-x-password-manager",
     "name": "1Password: Password Manager",
-    "version": "8.12.44.33",
+    "version": "8.12.50.20",
     "addonId": "{d634138d-c276-4fc8-924b-40a0ea21d284}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5203941/1password_x_password_manager-8.12.44.33.xpi",
-    "sha256": "sha256:dd896610a3e6776582b76f180ea0d3180b03413a244314f9d3c6b08ec6c59819",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5408630/1password_x_password_manager-8.12.50.20.xpi",
+    "sha256": "sha256:a080d672b921509edcfa99320dc7607125d73d2c03c8ed627295f29df28d498d",
     "homepage": "https://1password.com",
     "description": "The best way to experience 1Password in your browser. Easily sign in to sites, generate passwords, and store secure information, including logins, credit cards, notes, and more.",
     "license": "all-rights-reserved"
@@ -46,12 +46,12 @@
   {
     "slug": "bitwarden-password-manager",
     "name": "Bitwarden Password Manager",
-    "version": "2026.10.2",
+    "version": "2026.11.2",
     "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5198653/bitwarden_password_manager-2026.10.2.xpi",
-    "sha256": "sha256:abf9d7273dd55ac0583ecc6997f7f7ae3d29de11e2ad0a4838b80e2b941daa73",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi",
+    "sha256": "sha256:c14295d6e4f72220ad9123eb4ea79e081292c8573b7cb35aaa08febdbb843448",
     "homepage": "https://bitwarden.com",
-    "description": "At home, at work, or on the go, Bitwarden easily secures all your passwords, passkeys, and sensitive information.",
+    "description": "Securely store, share, and autofill passwords and passkeys anywhere.",
     "license": null
   },
   {
@@ -68,10 +68,10 @@
   {
     "slug": "csgofloat",
     "name": "CSFloat Market Checker",
-    "version": "5.19.1",
+    "version": "5.19.4",
     "addonId": "{194d0dc6-7ada-41c6-88b8-95d7636fe43c}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5145136/csgofloat-5.19.1.xpi",
-    "sha256": "sha256:f86ee3ab061a8d5834ad7a0de6eee31a83c60eb9692a54e9297bf19d5eed1c61",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5323766/csgofloat-5.19.4.xpi",
+    "sha256": "sha256:0f83565b10b694e4e136362e99637811193a6350417fa227c08599b260be71e7",
     "homepage": "https://csgofloat.com",
     "description": "Shows the float value, paint seed, and screenshots of Counter-Strike (CS:GO &amp; CS2) items on the Steam Market or Inventories",
     "license": "MIT"
@@ -79,10 +79,10 @@
   {
     "slug": "ghostery",
     "name": "Ghostery – Privacy Ad Blocker",
-    "version": "10.6.12",
+    "version": "10.6.18",
     "addonId": "firefox@ghostery.com",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5234326/ghostery-10.6.12.xpi",
-    "sha256": "sha256:21f353c7edac68dfb1841918af161d0513a7c227c8213b79d06397147f43be64",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5415930/ghostery-10.6.18.xpi",
+    "sha256": "sha256:cfa5d9d47156675385c444d0ccf9a6a4e619234e4cb40e80448e67247b049d45",
     "homepage": "http://www.ghostery.com/",
     "description": "The best privacy tool and ad blocker extension for Firefox. Stop trackers, speed up websites and block ads everywhere including YouTube and Facebook.",
     "license": "GPL-3.0-only"
@@ -101,10 +101,10 @@
   {
     "slug": "proton-vpn-firefox-extension",
     "name": "Proton VPN: Fast & Secure",
-    "version": "1.3.6",
+    "version": "1.3.17",
     "addonId": "vpn@proton.ch",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4951998/proton_vpn_firefox_extension-1.3.6.xpi",
-    "sha256": "sha256:552281ee274aeece0f83052f2fc6da3b526021b6739c3decb0390a9b5efc37a3",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5422965/proton_vpn_firefox_extension-1.3.17.xpi",
+    "sha256": "sha256:81461f835738e94c2c4e8baf916486f6ced197d16150b18a61a11c23e9f8d7f1",
     "homepage": "https://protonvpn.com/",
     "description": "Secure your internet and protect your online privacy in one click.",
     "license": "GPL-3.0-only"
@@ -123,10 +123,10 @@
   {
     "slug": "sidebery",
     "name": "Sidebery",
-    "version": "5.6.1",
+    "version": "5.7.0",
     "addonId": "{3c078156-979c-498b-8990-85f7987dd929}",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/4903712/sidebery-5.6.1.xpi",
-    "sha256": "sha256:e8a0a4b556ab7dd536897c1816af9d0918030223068ea6683a04376103a6caf2",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5326602/sidebery-5.7.0.xpi",
+    "sha256": "sha256:a06f234d80eb7fde584b148ae084f8aea84f1655d46cbba34271c13f10f44fa5",
     "homepage": "https://github.com/mbnuqw/sidebery",
     "description": "Vertical tabs tree and bookmarks in sidebar with advanced containers configuration, grouping and many other features.",
     "license": "MIT"
@@ -156,10 +156,10 @@
   {
     "slug": "ublock-origin",
     "name": "uBlock Origin",
-    "version": "1.76.0",
+    "version": "1.77.4",
     "addonId": "uBlock0@raymondhill.net",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5225273/ublock_origin-1.76.0.xpi",
-    "sha256": "sha256:6f20ff6749193599548770539103069c20948dfcd3e61c3089a67da7bfc3be39",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi",
+    "sha256": "sha256:5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a",
     "homepage": "https://github.com/gorhill/uBlock#ublock-origin",
     "description": "Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.",
     "license": "GPL-3.0-only"

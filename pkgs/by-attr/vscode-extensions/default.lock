@@ -2,8 +2,8 @@
   {
     "name": "code-spell-checker-german",
     "publisher": "streetsidesoftware",
-    "version": "3.0.2",
-    "sha256": "0wwkiv8166qzc9icn6nbqrsrs6lfss2mz8z3yz20ra0s1kjd4r51"
+    "version": "3.0.4",
+    "sha256": "0l8kfyxjwgydgd5mjg0bvz0ry5g0y58mhxg46pww87pak1x4ifqm"
   },
   {
     "name": "flowistry",
@@ -32,8 +32,8 @@
   {
     "name": "parol-vscode",
     "publisher": "jsinger67",
-    "version": "0.6.1",
-    "sha256": "0g5ck5ddw88rzp6k183142cmggjj7axlimipydbrgq44wxfsbb51"
+    "version": "0.6.2",
+    "sha256": "0r4z3vkdkrsdg5lrcwlbxypxblm1dsrcfq4ynrkw773762idaa8q"
   },
   {
     "name": "sublime-keybindings",

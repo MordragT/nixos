@@ -44,7 +44,6 @@ in
       door-knocker # xdg-desktop-portal info
       drum-machine # create drum patterns
       # eartag # tag audio files
-      easyeffects # audio effects
       # elastic # design spring animations
       emblem # generate project icons
       # endeavour # task manager

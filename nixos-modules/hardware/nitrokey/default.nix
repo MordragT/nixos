@@ -14,6 +14,7 @@
       libfido2
       age-plugin-openpgp-card
       age-plugin-yubikey
+      sequoia-sq
     ];
 
     hardware = {

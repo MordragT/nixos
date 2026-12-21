@@ -54,14 +54,16 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvino-gpu";
-  version = "2026.4.1";
+  version = "2027.0.0.dev20261219";
 
   src = fetchFromGitHub {
     owner = "openvinotoolkit";
     repo = "openvino";
-    tag = finalAttrs.version;
+    # tag = finalAttrs.version;
+    rev = "4efc9a53879a6c094260ba6fadc6a5e9be7e74a4";
     fetchSubmodules = true;
-    hash = "sha256-C1qRg0GX+K5tUui66lvK9RzdInIJzXAKyvjkMyB5ce0=";
+    # hash = "sha256-C1qRg0GX+K5tUui66lvK9RzdInIJzXAKyvjkMyB5ce0=";
+    hash = "sha256-izfOL26gdRsGfeTZpVUWNEjrIbJOBrGiLG5Qw+R641M=";
   };
 
   outputs = [

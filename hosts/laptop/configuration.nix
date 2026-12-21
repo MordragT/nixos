@@ -58,7 +58,7 @@
           gather
           gh
           jwt-cli
-          onlyoffice-desktopeditors # office suite
+          # onlyoffice-desktopeditors # office suite
           opcua-commander
           slack
           teams-for-linux

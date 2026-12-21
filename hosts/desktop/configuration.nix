@@ -104,6 +104,7 @@
 
           audacity
           beekeeper-studio # sql client
+          bitwarden-desktop
           blender # 3d modeling
           blockbench # 3d modeling for games
           cemu # wii u emulator
@@ -119,7 +120,7 @@
           krita # digital painting
           material-maker # procedural texture generator
           neural-pixel # sd.cpp image generation
-          onlyoffice-desktopeditors # office suite
+          # onlyoffice-desktopeditors # office suite
           ookla-speedtest
           pixelorama # 2d sprite editor
           prismlauncher # minecraft launcher

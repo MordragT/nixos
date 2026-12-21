@@ -62,7 +62,7 @@ in
           };
           init.defaultBranch = "main";
           user = {
-            email = "connect.mordrag@gmx.de";
+            email = "git@mordrag.de";
             name = "Thomas Wehmöller";
             signingKey = "2E3F 41E4 5C52 63BC 6A4A  5389 922C 9B26 1449 E566";
           };
